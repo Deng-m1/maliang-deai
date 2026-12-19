@@ -1,6 +1,7 @@
 {
   "name": "@maliangwriter/deai-mcp",
-  "version": "0.2.0",
+  "mcpName": "io.github.Deng-m1/maliang-deai",
+  "version": "0.2.1",
   "description": "Zero-key local AI writing-pattern scanner across 5 domains (fiction, articles, academic, marketing, tech; ZH/EN/JA/KO), Fact-Lock v2 anchor auditor, workspace scanner, and optional Maliang Chinese De-AI API v1 MCP server.",
   "license": "MIT",
   "type": "module",
