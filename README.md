@@ -1,5 +1,7 @@
 # maliang-deai — 5-Domain AI Writing Scanner, Fact-Lock v2 & MCP Server
 
+[![maliang-deai MCP server](https://glama.ai/mcp/servers/Deng-m1/maliang-deai/badges/score.svg)](https://glama.ai/mcp/servers/Deng-m1/maliang-deai)
+
 [中文说明 (README.zh-CN.md)](./README.zh-CN.md) · [SKILL.md](./SKILL.md) · [OpenAPI 3.0 Spec](./openapi.yaml) · [Developer API Docs](https://maliangwriter.com/en/developers/de-ai/)
 
 **`maliang-deai`** (v0.2) is a local-first, MIT-licensed **Agent Skill (`SKILL.md`)**, zero-dependency **Python CLI**, standalone **TypeScript MCP Server (`@maliangwriter/deai-mcp`)**, and **OpenAPI 3.0** toolkit for writers, students, marketers, and developers.
@@ -109,6 +111,15 @@ jobs:
 
 ### 5. Coze / Dify / OpenAPI 3.0
 Import [`openapi.yaml`](./openapi.yaml) directly into Coze, Dify, or Postman (`Bearer ml_sk_...`).
+
+---
+
+## Glama MCP Directory
+
+This MCP server is listed on the [Glama MCP Server Directory](https://glama.ai/mcp/servers/Deng-m1/maliang-deai). Before installing locally, you can:
+
+- Browse the server's 9 exposed tools and check its quality score on [Glama (`Deng-m1/maliang-deai`)](https://glama.ai/mcp/servers/Deng-m1/maliang-deai)
+- Test the server online using [Glama MCP Inspector](https://glama.ai/mcp/inspector)
 
 ---
 
