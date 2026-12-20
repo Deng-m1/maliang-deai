@@ -1,0 +1,63 @@
+identity:
+  name: extract_fact_lock
+  author: deng-m1
+  label:
+    en_US: Extract Fact-Lock Anchors
+    zh_Hans: 提取事实锁锚点
+description:
+  human:
+    en_US: Extract protected Fact-Lock v2 anchors (numbers, citations, LaTeX equations, code blocks, CLI flags, prices, URLs, headings, and dialogue quotes) locally before running an LLM rewrite node. Zero API key required.
+    zh_Hans: 改写前本地提取事实锁 v2 锚点（数字、引用、LaTeX 公式、代码块、CLI 参数、价格优惠、URL、标题与对白引号），避免模型改乱核心事实。无需 API Key。
+  llm: Extract domain-aware protected Fact-Lock v2 anchors from source text before rewriting so an LLM node preserves numbers, citations, equations, code blocks, CLI flags, prices, URLs, headings, and dialogue quotes. Runs locally with no API key.
+parameters:
+  - name: text
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Source text
+      zh_Hans: 原始文本
+    human_description:
+      en_US: Original text to extract protected factual anchors from (up to 500,000 characters).
+      zh_Hans: 需要提取受保护事实锚点的原始文本（最多 500,000 字）。
+    llm_description: Original text to inspect for protected Fact-Lock v2 anchors.
+  - name: mode
+    type: select
+    required: false
+    default: auto
+    form: form
+    options:
+      - value: auto
+        label:
+          en_US: Auto-detect domain
+          zh_Hans: 自动识别领域
+      - value: fiction
+        label:
+          en_US: Fiction / Novels
+          zh_Hans: 小说 / 剧本
+      - value: article
+        label:
+          en_US: Article / Blog
+          zh_Hans: 公众号 / 专栏文章
+      - value: academic
+        label:
+          en_US: Academic Paper
+          zh_Hans: 学术论文
+      - value: marketing
+        label:
+          en_US: Marketing Copy
+          zh_Hans: 营销文案
+      - value: tech
+        label:
+          en_US: Technical Docs / README
+          zh_Hans: 技术文档 / README
+    label:
+      en_US: Domain profile
+      zh_Hans: 文本领域
+    human_description:
+      en_US: Domain profile selecting which anchor categories are enforced.
+      zh_Hans: 选择领域以决定需要锁定的锚点类别。
+    llm_description: Domain profile (auto, fiction, article, academic, marketing, or tech).
+extra:
+  python:
+    source: tools/extract_fact_lock.py

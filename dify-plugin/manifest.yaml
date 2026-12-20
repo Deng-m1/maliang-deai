@@ -1,0 +1,40 @@
+version: 0.1.0
+type: plugin
+author: deng-m1
+name: maliang_deai
+label:
+  en_US: Maliang De-AI
+  zh_Hans: 马良去 AI 味
+description:
+  en_US: Local AI writing-pattern scanner across 5 domains (fiction, article, academic, marketing, tech; ZH/EN/JA/KO), Fact-Lock v2 anchor auditor, and optional Maliang Chinese De-AI API v1.
+  zh_Hans: 本地 5 域 AI 味检测（小说/文章/学术/营销/技术，中英日韩）、事实锁 v2 锚点核验，以及可选的马良中文去 AI 味 API v1。
+created_at: "2026-12-20T15:00:00+08:00"
+icon: icon.svg
+network:
+  domains:
+    - maliangwriter.com
+resource:
+  memory: 268435456
+  permission:
+    tool:
+      enabled: true
+plugins:
+  tools:
+    - provider/maliang_deai.yaml
+tags:
+  - productivity
+  - utilities
+meta:
+  version: 0.0.1
+  minimum_dify_version: "1.0.0"
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+privacy: PRIVACY.md
+contact: support@maliangwriter.com
+repo: https://github.com/Deng-m1/maliang-deai
+verified: false

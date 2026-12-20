@@ -1,0 +1,63 @@
+identity:
+  name: deai_rewrite
+  author: deng-m1
+  label:
+    en_US: Rewrite Chinese Prose (De-AI API)
+    zh_Hans: 云端中文去 AI 味改写
+description:
+  human:
+    en_US: Rewrite Chinese fiction, articles, or prose (30-100,000 non-whitespace chars) via Maliang Dedicated Chinese De-AI API v1 with automatic spend guard, Idempotency-Key replay safety, and local Fact-Lock v2 audit. Requires optional Maliang API key.
+    zh_Hans: 调用马良中文去 AI 味 API v1 改写中文小说或长文（30-100,000 非空白字），自带积分上限保护、Idempotency-Key 防重与改后本地事实锁 v2 核验。需配置可选的马良 API Key。
+  llm: Submit Chinese prose (30-100,000 non-whitespace chars) to Maliang Dedicated Chinese De-AI API v1, wait for completion, and verify preserved facts locally with Fact-Lock v2. Returns rewritten prose and structured quota + fact audit metadata.
+parameters:
+  - name: text
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Chinese prose text
+      zh_Hans: 待改写中文正文
+    human_description:
+      en_US: Simplified or Traditional Chinese text (30-100,000 non-whitespace chars). Non-Chinese text is rejected with HTTP 422 before deducting credits.
+      zh_Hans: 简体或繁体中文正文（30-100,000 非空白字）。非中文文本会在扣费前拦截拒绝。
+    llm_description: Simplified or Traditional Chinese prose to rewrite (30-100,000 non-whitespace chars).
+  - name: max_credits_guard
+    type: number
+    required: false
+    default: 250
+    min: 25
+    max: 10000
+    form: form
+    label:
+      en_US: Max credits safety guard
+      zh_Hans: 单次积分上限保护
+    human_description:
+      en_US: Refuse to submit if the quoted credit cost exceeds this threshold (default 250 credits).
+      zh_Hans: 估算积分高于此上限时拒绝提交以防超支（默认 250 积分）。
+    llm_description: Maximum credit budget permitted for this rewrite call (default 250).
+  - name: idempotency_key
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: Idempotency key
+      zh_Hans: 幂等键（防重）
+    human_description:
+      en_US: Optional 4-128 char identifier (letters, digits, _, ., :, -) so retries safely replay the same job without duplicate credit deduction.
+      zh_Hans: 可选 4-128 位标识符，重试时安全复用原任务而不重复扣费；留空则自动按正文哈希生成。
+    llm_description: Optional idempotency key matching ^[A-Za-z0-9_.:-]{4,128}$.
+  - name: verify_facts
+    type: boolean
+    required: false
+    default: true
+    form: form
+    label:
+      en_US: Run local Fact-Lock v2 audit
+      zh_Hans: 改后自动跑本地事实锁核验
+    human_description:
+      en_US: Automatically verify numbers, quotes, and length ratio locally after receiving the rewrite.
+      zh_Hans: 收到改写结果后自动在本地核验数字、引号与篇幅比例。
+    llm_description: Set true to run local Fact-Lock v2 audit on the rewritten output.
+extra:
+  python:
+    source: tools/deai_rewrite.py

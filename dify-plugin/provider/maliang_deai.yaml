@@ -1,0 +1,36 @@
+identity:
+  author: deng-m1
+  name: maliang_deai
+  label:
+    en_US: Maliang De-AI
+    zh_Hans: 马良去 AI 味
+  description:
+    en_US: Local 5-domain AI writing-pattern scanner (ZH/EN/JA/KO), Fact-Lock v2 anchor auditor, and optional Maliang Chinese De-AI API v1.
+    zh_Hans: 本地 5 域 AI 味检测（中英日韩）、事实锁 v2 锚点核验与可选马良中文去 AI 味 API v1。
+  icon: icon.svg
+  tags:
+    - productivity
+    - utilities
+credentials_for_provider:
+  maliang_api_key:
+    type: secret-input
+    required: false
+    label:
+      en_US: Maliang API Key (Optional)
+      zh_Hans: 马良 API Key（可选）
+    placeholder:
+      en_US: ml_sk_... (leave blank for local offline tools)
+      zh_Hans: ml_sk_...（仅用本地离线工具时留空即可）
+    help:
+      en_US: Optional. Leave empty to run scan_ai_tics, extract_fact_lock, and verify_fact_diff locally offline. Provide a key from maliangwriter.com/developer/api-keys to enable cloud Chinese rewriting (deai_quote / deai_rewrite).
+      zh_Hans: 可选。留空即可离线运行 scan_ai_tics、extract_fact_lock 与 verify_fact_diff；填入来自 maliangwriter.com/developer/api-keys 的密钥即可启用云端中文去 AI 味改写。
+    url: https://maliangwriter.com/developer/api-keys
+tools:
+  - tools/scan_ai_tics.yaml
+  - tools/extract_fact_lock.yaml
+  - tools/verify_fact_diff.yaml
+  - tools/deai_quote.yaml
+  - tools/deai_rewrite.yaml
+extra:
+  python:
+    source: provider/maliang_deai.py

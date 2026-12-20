@@ -1,0 +1,86 @@
+identity:
+  name: verify_fact_diff
+  author: deng-m1
+  label:
+    en_US: Verify Fact-Lock Diff
+    zh_Hans: 核验改后事实与降味差值
+description:
+  human:
+    en_US: Compare original text against rewritten text locally to verify that every Fact-Lock v2 anchor survived intact and measure the before/after AI writing-pattern score drop. Zero API key required.
+    zh_Hans: 本地对比原文与改写稿，核验数字、引用、公式、代码块、价格、URL 与对白引号是否完整保留，并输出改写前后 AI 味分差值。无需 API Key。
+  llm: Audit rewritten text against original text locally using Fact-Lock v2. Returns fact_pass (boolean), missing or added anchors per category, length ratio, before/after style_signal_score delta, and optional unified diff.
+parameters:
+  - name: original_text
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Original text
+      zh_Hans: 原文
+    human_description:
+      en_US: The original source text before rewriting (up to 500,000 characters).
+      zh_Hans: 改写前的原始文本（最多 500,000 字）。
+    llm_description: Original text prior to rewriting.
+  - name: rewritten_text
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Rewritten text
+      zh_Hans: 改写后文本
+    human_description:
+      en_US: The rewritten candidate text to audit against the original (up to 500,000 characters).
+      zh_Hans: 需要与原文核对的改写稿（最多 500,000 字）。
+    llm_description: Rewritten text to verify against original_text.
+  - name: mode
+    type: select
+    required: false
+    default: auto
+    form: form
+    options:
+      - value: auto
+        label:
+          en_US: Auto-detect domain
+          zh_Hans: 自动识别领域
+      - value: fiction
+        label:
+          en_US: Fiction / Novels
+          zh_Hans: 小说 / 剧本
+      - value: article
+        label:
+          en_US: Article / Blog
+          zh_Hans: 公众号 / 专栏文章
+      - value: academic
+        label:
+          en_US: Academic Paper
+          zh_Hans: 学术论文
+      - value: marketing
+        label:
+          en_US: Marketing Copy
+          zh_Hans: 营销文案
+      - value: tech
+        label:
+          en_US: Technical Docs / README
+          zh_Hans: 技术文档 / README
+    label:
+      en_US: Domain profile
+      zh_Hans: 文本领域
+    human_description:
+      en_US: Domain profile determining which Fact-Lock v2 anchors are checked.
+      zh_Hans: 选择内容领域以决定需要核验的锚点规则。
+    llm_description: Domain profile (auto, fiction, article, academic, marketing, or tech).
+  - name: include_diff
+    type: boolean
+    required: false
+    default: false
+    form: form
+    label:
+      en_US: Include unified diff
+      zh_Hans: 输出 Unified Diff
+    human_description:
+      en_US: Include a line-by-line unified diff block in the output report.
+      zh_Hans: 是否在核验报告中附带逐行 Unified Diff。
+    llm_description: Set true to include a unified diff in the audit output.
+extra:
+  python:
+    source: tools/verify_fact_diff.py

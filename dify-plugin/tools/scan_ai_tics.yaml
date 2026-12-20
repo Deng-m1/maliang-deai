@@ -1,0 +1,110 @@
+identity:
+  name: scan_ai_tics
+  author: deng-m1
+  label:
+    en_US: Scan AI Tics
+    zh_Hans: 扫描 AI 味模式
+description:
+  human:
+    en_US: Scan Chinese, English, Japanese, or Korean text locally across 5 domains (fiction, article, academic, marketing, tech) to score AI writing-pattern density (0-100), pinpoint priority paragraphs, and suggest edits. Zero API key required.
+    zh_Hans: 本地离线扫描中/英/日/韩文本（自动识别小说、文章、学术、营销、技术 5 大领域），输出 0-100 AI 味特征分、高危段落与改写建议。无需 API Key。
+  llm: Locally scan text for AI writing patterns across 5 domains (fiction, article, academic, marketing, tech) and 4 languages (zh, en, ja, ko). Returns style_signal_score (0-100, higher means stronger AI patterns), risk level, confidence, priority paragraphs, and rhythm metrics without calling any external API.
+parameters:
+  - name: text
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Text to scan
+      zh_Hans: 待扫描文本
+    human_description:
+      en_US: The manuscript chapter, blog post, paper section, marketing draft, or technical doc to inspect (up to 500,000 characters).
+      zh_Hans: 需要检测的小说章节、公众号长文、论文片段、营销文案或技术文档（最多 500,000 字）。
+    llm_description: Input text to analyze for AI writing-pattern density.
+  - name: mode
+    type: select
+    required: false
+    default: auto
+    form: form
+    options:
+      - value: auto
+        label:
+          en_US: Auto-detect domain
+          zh_Hans: 自动识别领域
+      - value: fiction
+        label:
+          en_US: Fiction / Novels
+          zh_Hans: 小说 / 剧本
+      - value: article
+        label:
+          en_US: Article / Blog / Essay
+          zh_Hans: 公众号 / 专栏文章
+      - value: academic
+        label:
+          en_US: Academic Paper (masks citations & LaTeX)
+          zh_Hans: 学术论文（自动屏蔽引用与公式）
+      - value: marketing
+        label:
+          en_US: Marketing / Copywriting
+          zh_Hans: 营销 / 种草文案
+      - value: tech
+        label:
+          en_US: Technical Docs / README (masks code blocks)
+          zh_Hans: 技术文档 / README（自动屏蔽代码块）
+    label:
+      en_US: Domain profile
+      zh_Hans: 文本领域
+    human_description:
+      en_US: Content domain profile used to select rules and mask non-prose spans such as code blocks or citations.
+      zh_Hans: 选择内容领域以启用对应规则与非正文屏蔽（如代码块或学术引用）。
+    llm_description: Domain profile (auto, fiction, article, academic, marketing, or tech).
+  - name: lang
+    type: select
+    required: false
+    default: auto
+    form: form
+    options:
+      - value: auto
+        label:
+          en_US: Auto-detect
+          zh_Hans: 自动识别语言
+      - value: zh
+        label:
+          en_US: Chinese
+          zh_Hans: 中文
+      - value: en
+        label:
+          en_US: English
+          zh_Hans: 英文
+      - value: ja
+        label:
+          en_US: Japanese
+          zh_Hans: 日文
+      - value: ko
+        label:
+          en_US: Korean
+          zh_Hans: 韩文
+    label:
+      en_US: Language
+      zh_Hans: 文本语言
+    human_description:
+      en_US: Language override or auto-detection.
+      zh_Hans: 指定语言或自动识别。
+    llm_description: Language code (auto, zh, en, ja, or ko).
+  - name: top_k
+    type: number
+    required: false
+    default: 5
+    min: 1
+    max: 30
+    form: form
+    label:
+      en_US: Max priority paragraphs
+      zh_Hans: 返回高危段落上限
+    human_description:
+      en_US: Maximum number of highest-scoring priority paragraphs to list (1-30).
+      zh_Hans: 最多列出多少个高危优先改写段落（1-30）。
+    llm_description: Number of highest-risk paragraphs to highlight (1-30).
+extra:
+  python:
+    source: tools/scan_ai_tics.py

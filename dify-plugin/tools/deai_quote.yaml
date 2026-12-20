@@ -1,0 +1,39 @@
+identity:
+  name: deai_quote
+  author: deng-m1
+  label:
+    en_US: Estimate Chinese De-AI Credits
+    zh_Hans: 估算中文去 AI 味积分
+description:
+  human:
+    en_US: Estimate Maliang Writer credits required to rewrite Chinese prose (40 credits per 1,000 non-whitespace chars, 25 minimum) and check whether your configured account balance covers the job. Requires optional Maliang API key.
+    zh_Hans: 估算中文文本走马良去 AI 味 API 所需的积分（40 积分/千非空白字，起步 25 积分）并检查余额是否充足。需配置可选的马良 API Key。
+  llm: Estimate credit cost and balance affordability for Maliang Writer Chinese De-AI API v1 given input text or character count. Requires a configured Maliang API key.
+parameters:
+  - name: text
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Chinese text
+      zh_Hans: 待估算中文文本
+    human_description:
+      en_US: Chinese prose to quote (optional if chars is supplied).
+      zh_Hans: 待估算的中文文本（若提供 chars 则本项可选）。
+    llm_description: Chinese prose text to estimate credits for.
+  - name: chars
+    type: number
+    required: false
+    min: 30
+    max: 100000
+    form: form
+    label:
+      en_US: Non-whitespace character count
+      zh_Hans: 非空白字数
+    human_description:
+      en_US: Estimate directly by character count (30-100,000) without sending text.
+      zh_Hans: 直接按非空白字数估算（30-100,000），无需上传正文。
+    llm_description: Optional non-whitespace character count (30-100,000) to quote without sending text.
+extra:
+  python:
+    source: tools/deai_quote.py
