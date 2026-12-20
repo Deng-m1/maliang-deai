@@ -1,5 +1,7 @@
 # maliang-deai — 5 场景通用去 AI 味 Skill / Fact-Lock v2 / MCP Server
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-deng-m1-maliang-deai-c8c3ae54/badge.svg)](https://www.tensorblock.co/mcp/servers/github-deng-m1-maliang-deai-c8c3ae54)
+
 [English README](./README.md) · [SKILL.md](./SKILL.md) · [OpenAPI 3.0 规范](./openapi.yaml) · [去 AI 味 API 文档](https://maliangwriter.com/developers/de-ai/)
 
 **`maliang-deai` v0.2** 是一套面向 **小说作者、学生/科研写作者、公众号/小红书运营与开发者** 的开源本地优先去 AI 味套件，包含标准 Agent Skill、零依赖 Python CLI、独立 TypeScript MCP Server（9 个工具，零 Python 依赖）与 OpenAPI 3.0 规范。

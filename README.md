@@ -1,5 +1,7 @@
 # maliang-deai — 5-Domain AI Writing Scanner, Fact-Lock v2 & MCP Server
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-deng-m1-maliang-deai-c8c3ae54/badge.svg)](https://www.tensorblock.co/mcp/servers/github-deng-m1-maliang-deai-c8c3ae54)
+
 [![maliang-deai MCP server](https://glama.ai/mcp/servers/Deng-m1/maliang-deai/badges/score.svg)](https://glama.ai/mcp/servers/Deng-m1/maliang-deai)
 
 [中文说明 (README.zh-CN.md)](./README.zh-CN.md) · [SKILL.md](./SKILL.md) · [OpenAPI 3.0 Spec](./openapi.yaml) · [Developer API Docs](https://maliangwriter.com/en/developers/de-ai/)
