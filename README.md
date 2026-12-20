@@ -36,11 +36,13 @@ Evaluated across 618 multi-model synthetic AI chapters vs 300 human reference ch
 
 ### 2. 30-Chapter Multi-Model Synthetic Benchmark (Same-Window External Chinese Detection, Dec 2026)
 
-| Approach | 100% Human Rate | Avg Human Share | Avg AI Score | Exact Number Preservation | Faithfulness Pass |
-|---|---:|---:|---:|---:|---:|
-| Raw Multi-Model Drafts | 0 / 30 (0.0%) | 1.3% | 53.9% | 30 / 30 | 30 / 30 |
-| General LLM DIY Prompt Skill | 0 / 30 (0.0%) | 2.8% | 29.1% | 29 / 30 | 28 / 30 (2 errors) |
-| **Maliang De-AI API v1 + Fact-Lock Verification** | **25 / 30 (83.3%)** | **97.4%** | **0.0%** | **30 / 30** | **30 / 30** |
+| Approach | AI + Suspected AI Share | Confirmed AI Score | 0.0% Confirmed AI Rate | 100% Human Rate | Avg Human Share | Exact Number Preservation | Faithfulness Pass |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Raw Multi-Model Drafts | **98.7%** (53.9% AI + 44.8% Suspected) | 53.9% | 2 / 30 (6.7%) | 0 / 30 (0.0%) | 1.3% | 30 / 30 | 30 / 30 |
+| General LLM DIY Prompt Skill | **97.2%** (29.1% AI + 68.2% Suspected) | 29.1% | 7 / 30 (23.3%) | 0 / 30 (0.0%) | 2.8% | 29 / 30 | 28 / 30 (2 errors) |
+| **Maliang De-AI API v1 + Fact-Lock Verification** | **2.6%** (**0.0%** AI + 2.6% Suspected) | **0.0%** | **30 / 30 (100.0%)** | **25 / 30 (83.3%)** | **97.4%** | **30 / 30** | **30 / 30** |
+
+> Highlight: **AI + Suspected AI drops from 98.7% → 2.6%**, **30 / 30 (100%)** chapters drop to **0.0% confirmed AI**, and **25 / 30 (83.3%)** reach **100% human** (avg human share **1.3% → 97.4%**) with **30 / 30** exact number and faithfulness pass.
 
 ---
 
